@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Image Classifier</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; background: #eef2ff; color: #17213b; margin: 0; }
+    main { max-width: 480px; margin: 24px auto; padding: 24px; background: white; border-radius: 18px; }
+    h1 { font-size: 1.7rem; }
+    label { display: block; margin-top: 20px; font-weight: 600; }
+    input, button { box-sizing: border-box; width: 100%; margin-top: 8px; font: inherit; }
+    button { background: #3545b5; color: white; border: 0; border-radius: 10px; padding: 13px; cursor: pointer; }
+    button:disabled { opacity: .5; }
+    img { display: block; max-width: 100%; max-height: 280px; margin: 16px auto; }
+    #result { white-space: pre-line; font-weight: 600; }
+    small { color: #48536b; }
+    [hidden] { display: none; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>My Image Classifier</h1>
+    <p>Load your model file, then choose a photo.</p>
+    <label for="model">1. Model file</label>
+    <input id="model" type="file" accept=".json,application/json">
+    <p id="status" role="status">No model loaded.</p>
+    <label for="photo">2. Photo</label>
+    <input id="photo" type="file" accept="image/*">
+    <img id="preview" alt="Selected photo" hidden>
+    <button id="predict" disabled>Predict</button>
+    <p id="result" role="status"></p>
+    <small>Your model and photo are processed in this browser.</small>
+  </main>
+</body>
+</html>
